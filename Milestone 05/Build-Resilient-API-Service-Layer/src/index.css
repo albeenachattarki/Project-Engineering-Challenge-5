@@ -1,0 +1,58 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.app-shell {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1f2937;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dark-mode {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.dark-mode nav,
+.dark-mode .bg-white {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+}
+
+.dark-mode .text-gray-900,
+.dark-mode .text-gray-800 {
+  color: #f9fafb !important;
+}
+
+.dark-mode .text-gray-500,
+.dark-mode .text-gray-600,
+.dark-mode .text-gray-400 {
+  color: #cbd5e1 !important;
+}
+
+.dark-mode .border-gray-200,
+.dark-mode .border-gray-100 {
+  border-color: #374151 !important;
+}
+
+.dark-mode input,
+.dark-mode button:not(.bg-gray-900) {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+.dark-mode .bg-gray-100 {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+.dark-mode .bg-gray-50 {
+  background-color: #1f2937 !important;
+}
+
+.dark-mode .bg-green-50 { background-color: #064e3b !important; }
+.dark-mode .text-green-700 { color: #a7f3d0 !important; }
+.dark-mode .bg-blue-50 { background-color: #1e3a8a !important; }
+.dark-mode .text-blue-700 { color: #bfdbfe !important; }
+.dark-mode .bg-red-50 { background-color: #450a0a !important; }
+.dark-mode .text-red-700 { color: #fecaca !important; }

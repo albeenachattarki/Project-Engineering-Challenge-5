@@ -1,0 +1,9 @@
+# PROMPTS.md — Copilot Interaction Log
+
+| Prompt / Context | Copilot Suggestion | Decision | Reasoning |
+|---|---|---|---|
+| React 18 + Vite DevMarket app: add a dark-mode toggle at the app shell level and keep the preference after reload. | Suggested a `useState` initializer that reads `localStorage.getItem('devmarket-theme') === 'dark'`. | Accepted | The lazy initializer reads the saved preference once and avoids an unnecessary storage read on every render. |
+| React 18: persist the selected theme whenever the user switches between light and dark mode. | Suggested a `useEffect` that writes either `dark` or `light` to `localStorage` when `darkMode` changes. | Modified | Kept the dependency limited to `darkMode` so persistence runs only after a real theme change. |
+| React navigation component: expose a keyboard-accessible control that toggles the current theme and communicates the next action. | Suggested a button with `aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}` and a conditional label. | Accepted | The label and accessible name both update with state, making the control understandable in visual and assistive interfaces. |
+| CSS for a React marketplace: apply dark colors without rewriting every existing Tailwind utility class. | Suggested adding a `.dark-mode` class to the root and overriding shared background, text, border, input, and status utility classes. | Modified | Scoped overrides to `.dark-mode` so light mode remains unchanged and the feature can be removed without changing page markup. |
+| React 18: avoid stale theme state when the navigation toggle is clicked repeatedly. | Suggested `onToggleTheme={() => setDarkMode(!darkMode)}` directly in the parent render. | Rejected | Replaced it with the functional updater `setDarkMode(prev => !prev)`, which is safe when React batches rapid updates. |
